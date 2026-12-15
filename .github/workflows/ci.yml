@@ -33,6 +33,7 @@ jobs:
       # conformance vectors in-process. A Python developer gets a
       # contract failure without needing Node installed.
       - run: PYTHONPATH=src python -m unittest discover -s tests -v
+        timeout-minutes: 10
 
   conformance:
     name: conformance harness
