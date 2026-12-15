@@ -162,8 +162,8 @@ class TestAsgiDebugHeadersOnEarlyStart(unittest.TestCase):
     def test_success_carries_x_debug_and_x_log_url(self):
         sent = asyncio.run(_run_asgi(wrap_asgi(self._app(200), _engine())))
         headers = _start_headers(sent)
-        self.assertIn("npx api debug", headers["x-debug"])
-        self.assertIn("npx api feedback", headers["x-api-feedback"])
+        self.assertIn("npx restless debug", headers["x-debug"])
+        self.assertIn("npx restless feedback", headers["x-api-feedback"])
         self.assertTrue(headers["x-log-url"].startswith(PORTAL + "/logs/"))
         # A success body is never touched.
         self.assertEqual(sent[-1]["body"], b'{"ok":true}')
@@ -233,7 +233,7 @@ class TestFeedbackHeader(unittest.TestCase):
                                (self._asgi, (200, 404))):
             for status in (ok, err):
                 headers, _ = run(status, _engine())
-                self.assertTrue(headers["x-api-feedback"].startswith("npx api feedback "))
+                self.assertTrue(headers["x-api-feedback"].startswith("npx restless feedback "))
                 # The same display id x-debug names.
                 self.assertEqual(headers["x-api-feedback"].split()[-1],
                                  headers["x-debug"].split()[-1])
@@ -241,8 +241,8 @@ class TestFeedbackHeader(unittest.TestCase):
     def test_it_survives_a_missing_portal_origin(self):
         for run, status in ((self._wsgi, "404 Not Found"), (self._asgi, 404)):
             headers, body = run(status, _engine(portal=None))
-            self.assertIn("npx api feedback", headers["x-api-feedback"])
-            self.assertIn("npx api debug", headers["x-debug"])
+            self.assertIn("npx restless feedback", headers["x-api-feedback"])
+            self.assertIn("npx restless debug", headers["x-debug"])
             self.assertNotIn("x-log-url", headers)
             # No portal origin means no debug object either.
             self.assertEqual(body, b'{"error":"nope"}')

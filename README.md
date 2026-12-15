@@ -97,9 +97,10 @@ real route, read after the response.
   nothing to redact are passed through untouched, so your payloads are not
   reserialized on the way out.
 - **Error triage.** Every response gets an `x-log-url` header pointing at
-  the captured log, an `x-debug` header with the `npx api debug <id>`
-  command, and an `x-api-feedback` header with the `npx api feedback <id>`
-  command for filing feedback about that exact request. 4xx/5xx responses
+  the captured log, an `x-debug` header with the
+  `npx restless debug <id>` command, and an `x-api-feedback` header with
+  the `npx restless feedback <id>` command for filing feedback about that
+  exact request. 4xx/5xx responses
   also get a `debug` block in the JSON body. Browser callers can only read
   these headers if your API lists them in `Access-Control-Expose-Headers`
   (`x-log-url, x-debug, x-api-feedback`). If someone attaches a "next steps"
@@ -154,7 +155,7 @@ timeouts, dropped connections) are not retried, so nothing is logged twice.
 
 ## Conformance
 
-This SDK implements version 1.4.0 of the Restless SDK Contract at level L2,
+This SDK implements version 1.4.1 of the Restless SDK Contract at level L2,
 and is verified against the shared cross-language conformance vectors. See
 [CONFORMANCE.md](./CONFORMANCE.md).
 

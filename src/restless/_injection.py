@@ -47,8 +47,8 @@ def debug_headers(
     """
     display = format_request_id(request_id, prefix)
     headers = {
-        "x-debug": "npx api debug {}".format(display),
-        "x-api-feedback": "npx api feedback {}".format(display),
+        "x-debug": "npx restless debug {}".format(display),
+        "x-api-feedback": "npx restless feedback {}".format(display),
     }
     if portal_url:
         headers["x-log-url"] = "{}/logs/{}".format(portal_url, request_id)
