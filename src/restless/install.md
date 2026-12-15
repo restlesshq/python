@@ -376,7 +376,7 @@ Rules an installer should know:
 
 The SDK injects debug info:
 
-- Response headers, on **every** status: `x-log-url: <portalOrigin>/logs/<id>`, `x-debug: npx api debug <id>`, `x-api-feedback: npx api feedback <id>` (except on a request sampling drops, §7a)
+- Response headers, on **every** status: `x-log-url: <portalOrigin>/logs/<id>`, `x-debug: npx restless debug <id>`, `x-api-feedback: npx restless feedback <id>` (except on a request sampling drops, §7a)
 - Response body, only on status **>= 400** and only when `content-type: application/json`: a `debug` key merged into the top-level object, carrying `log`, `cli` and `recovery`.
 
 `<portalOrigin>` is your project's public docs host, which the server tells the SDK on each upload. Until the first upload round-trips, `x-log-url` is omitted rather than guessed: a URL that 404s is worse than no URL. The ingest host is never used for it. `x-debug` and `x-api-feedback` carry no URL, so they are present from the very first response.
