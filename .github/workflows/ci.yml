@@ -32,7 +32,11 @@ jobs:
       # Includes tests/test_vectors.py, which replays the vendored
       # conformance vectors in-process. A Python developer gets a
       # contract failure without needing Node installed.
+      #
+      # Capped so a hung test fails the job instead of burning Actions
+      # minutes until GitHub's 6-hour default kills it.
       - run: PYTHONPATH=src python -m unittest discover -s tests -v
+        timeout-minutes: 10
 
   conformance:
     name: conformance harness
